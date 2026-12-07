@@ -4,31 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Contact Management')</title>
+
+    <title>@yield('title', 'Training Institute')</title>
 </head>
 
 <body>
+
     <nav>
-        <a href="{{ route('contacts.index') }}">Contacts</a>
+        <a href="{{ route('students.index') }}">Students</a>
         |
-        <a href="{{ route('contacts.create') }}">Add Contact</a>
+        <a href="{{ route('contacts.index') }}">Contacts</a>
     </nav>
 
     <hr>
 
     <main>
+
         @if (session('success'))
-            <p><strong>{{ session('success') }}</strong></p>
+            <p>{{ session('success') }}</p>
         @endif
 
         @yield('content')
+
     </main>
 
     <hr>
 
     <footer>
-        <p>Contact Management &copy; 2026</p>
+        <p>Training Institute Management System</p>
     </footer>
+
 </body>
 
 </html>

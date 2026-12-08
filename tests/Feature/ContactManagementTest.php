@@ -1,9 +1,14 @@
 <?php
 
 use App\Models\Contact;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function () {
+    $this->actingAs(User::factory()->create());
+});
 
 it('displays empty state when no contacts exist', function () {
     $this->get(route('contacts.index'))

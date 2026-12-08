@@ -10,11 +10,7 @@
 
 <body>
 
-    <nav>
-        <a href="{{ route('students.index') }}">Students</a>
-        |
-        <a href="{{ route('contacts.index') }}">Contacts</a>
-    </nav>
+    <x-navbar />
 
     <hr>
 

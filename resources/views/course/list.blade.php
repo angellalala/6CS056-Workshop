@@ -11,6 +11,8 @@
 
 <br><br>
 
+<x-searchbar id="search" placeholder="Search courses..." />
+
 <table border="1" cellpadding="10">
     <thead>
         <tr>
@@ -38,17 +40,11 @@
                         Edit
                     </a>
 
-                    <form action="{{ route('courses.destroy', $course) }}"
-                          method="POST"
-                          style="display: inline;">
-                        @csrf
-                        @method('DELETE')
-
-                        <button type="submit"
-                            onclick="return confirm('Delete this course?')">
-                            Delete
-                        </button>
-                    </form>
+                    <button type="button"
+                            data-id="{{ $course->id }}"
+                            onclick="openDeleteModal(this)">
+                        Delete
+                    </button>
                 </td>
             </tr>
         @empty
@@ -59,4 +55,35 @@
     </tbody>
 </table>
 
+<br>
+
+<div id="pagination">
+    @if ($courses->onFirstPage())
+        <button disabled>Previous</button>
+    @else
+        <button onclick="searchCourseRequest({{ $courses->currentPage() - 1 }})">
+            Previous
+        </button>
+    @endif
+
+    <span>
+        Page {{ $courses->currentPage() }}
+        of {{ $courses->lastPage() }}
+    </span>
+
+    @if ($courses->hasMorePages())
+        <button onclick="searchCourseRequest({{ $courses->currentPage() + 1 }})">
+            Next
+        </button>
+    @else
+        <button disabled>Next</button>
+    @endif
+</div>
+
+<x-modal id="course-modal" />
+
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/courses.js') }}"></script>
+@endpush

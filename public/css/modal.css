@@ -1,0 +1,38 @@
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 24px;
+    width: 400px;
+    max-width: 90%;
+    border-radius: 6px;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-close {
+    cursor: pointer;
+    font-size: 22px;
+    background: none;
+    border: none;
+}
+
+.modal-body {
+    margin-top: 15px;
+}

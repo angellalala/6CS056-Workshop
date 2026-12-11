@@ -1,142 +1,55 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Course</title>
-</head>
+@extends('layouts.app')
 
-<body>
+@section('title', 'Create Course')
 
+@section('content')
     <h1>Create Course</h1>
-    @if(session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
 
-    @if($errors->any())
-        <div>
-            <h3>Please fix the following errors:</h3>
+    @include('partials.errors')
 
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <form action="/courses" method="POST">
-
+    <form action="{{ route('courses.store') }}" method="POST">
         @csrf
 
-        <div>
-            <label for="name">Course Name</label>
+        <label>Name</label>
+        <input type="text" name="name" value="{{ old('name') }}">
+        <br><br>
 
-            <input
-                type="text"
-                id="name"
-                name="name"
-                value="{{ old('name') }}"
-                required
-            >
-        </div>
+        <label>Description</label>
+        <textarea name="description">{{ old('description') }}</textarea>
+        <br><br>
 
-        <br>
+        <label>Duration (weeks)</label>
+        <input type="number" name="duration" min="1"
+               value="{{ old('duration') }}">
+        <br><br>
 
-        <div>
-            <label for="description">Description</label>
+        <label>Fee</label>
+        <input type="number" name="fee" min="0" step="0.01"
+               value="{{ old('fee') }}">
+        <br><br>
 
-            <textarea
-                id="description"
-                name="description"
-                maxlength="255"
-                required
-            >{{ old('description') }}</textarea>
-        </div>
-
-        <br>
-
-        <div>
-            <label for="duration">Duration (Weeks)</label>
-
-            <input
-                type="number"
-                id="duration"
-                name="duration"
-                value="{{ old('duration') }}"
-                min="1"
-                required
-            >
-        </div>
-
-        <br>
-
-        <div>
-            <label for="fee">Course Fee</label>
-
-            <input
-                type="number"
-                id="fee"
-                name="fee"
-                value="{{ old('fee') }}"
-                step="0.01"
-                min="0"
-                required
-            >
-        </div>
-
-        <br>
-
-        <div>
-            <label for="difficulty">Difficulty</label>
-
-            <select id="difficulty" name="difficulty" required>
-
-                <option value="">Select Difficulty</option>
-
-                <option value="Easy"
-                    {{ old('difficulty') == 'Easy' ? 'selected' : '' }}>
-                    Easy
+        <label>Difficulty</label>
+        <select name="difficulty">
+            @foreach(['Easy', 'Medium', 'Hard'] as $level)
+                <option value="{{ $level }}"
+                    {{ old('difficulty') === $level ? 'selected' : '' }}>
+                    {{ $level }}
                 </option>
+            @endforeach
+        </select>
+        <br><br>
 
-                <option value="Medium"
-                    {{ old('difficulty') == 'Medium' ? 'selected' : '' }}>
-                    Medium
-                </option>
-
-                <option value="Hard"
-                    {{ old('difficulty') == 'Hard' ? 'selected' : '' }}>
-                    Hard
-                </option>
-
-            </select>
-        </div>
-
-        <br>
-
-        <div>
+        <label>
             <input type="hidden" name="is_active" value="0">
+            <input type="checkbox" name="is_active" value="1"
+                {{ old('is_active', '1') ? 'checked' : '' }}>
+            Active
+        </label>
+        <br><br>
 
-            <input
-                type="checkbox"
-                id="is_active"
-                name="is_active"
-                value="1"
-                @checked(old('is_active', '1') == '1')
-            >
-
-            <label for="is_active">Course is Active</label>
-        </div>
-
-        <br>
-
-        <button type="submit">
-            Create Course
-        </button>
-
+        <button type="submit">Create Course</button>
     </form>
 
     <br>
-
-    <a href="/courses">Back to Courses</a>
-
-</body>
-</html>
+    <a href="{{ route('courses.index') }}">Back to Courses</a>
+@endsection

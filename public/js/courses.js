@@ -104,7 +104,7 @@ async function searchCourseRequest(page = 1) {
     });
 
     try {
-        const response = await fetch(`/courses?${params}`, {
+        const response = await fetch(`/courses/search?${params}`, {
             headers: {
                 "Accept": "application/json",
                 "X-Requested-With": "XMLHttpRequest"

@@ -28,6 +28,8 @@ Route::middleware(['guest'])->group(function () {
 
 // Private routes
 Route::middleware(['auth'])->group(function () {
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
 
     Route::resource('students', StudentController::class);
 

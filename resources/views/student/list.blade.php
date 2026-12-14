@@ -4,64 +4,65 @@
 
 @section('content')
 
-    <h1>Students</h1>
+<h1>Students</h1>
 
-    <a href="{{ route('students.create') }}">Create Student</a>
+<a href="{{ route('students.create') }}">Create Student</a>
 
-    <table border="1" cellpadding="10">
+<br><br>
 
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+<input
+    type="search"
+    id="student-search"
+    placeholder="Search students..."
+    autocomplete="off"
+>
 
-        <tbody>
+<br><br>
 
-            @forelse ($students as $student)
+<table border="1" cellpadding="10">
 
-                <tr>
-                    <td>{{ $student->id }}</td>
-                    <td>{{ $student->name }}</td>
-                    <td>{{ $student->email }}</td>
-                    <td>{{ $student->phone }}</td>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
 
-                    <td>
-                        <a href="{{ route('students.show', $student) }}">
-                            View
-                        </a>
+    <tbody id="student-table-body">
+        {{-- Students will be loaded using Fetch API --}}
+    </tbody>
 
-                        <a href="{{ route('students.edit', $student) }}">
-                            Edit
-                        </a>
+</table>
 
-                        <form action="{{ route('students.destroy', $student) }}"
-                              method="POST"
-                              style="display:inline">
+<br>
 
-                            @csrf
-                            @method('DELETE')
+<div id="student-pagination">
 
-                            <button type="submit">Delete</button>
+    <button
+        type="button"
+        id="student-previous"
+        disabled
+    >
+        Previous
+    </button>
 
-                        </form>
-                    </td>
-                </tr>
+    <span id="student-page">Page 1</span>
 
-            @empty
+    <button
+        type="button"
+        id="student-next"
+        disabled
+    >
+        Next
+    </button>
 
-                <tr>
-                    <td colspan="5">No students found.</td>
-                </tr>
-
-            @endforelse
-
-        </tbody>
-
-    </table>
+</div>
 
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/students.js') }}"></script>
+@endpush

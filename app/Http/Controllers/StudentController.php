@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Http\Request;
 use App\Models\Student;
 use App\Http\Requests\StoreStudentRequest;
 use App\Http\Requests\UpdateStudentRequest;
@@ -11,10 +11,37 @@ class StudentController extends Controller
     // 1. Display all students
     public function index()
     {
-        $students = Student::all();
+        return view('student.list');
+    }
 
-        return view('student.list', [
-            'students' => $students
+    public function data(Request $request)
+    {
+        $search = $request->input('search', '');
+
+        $page = max(1, (int) $request->input('page', 1));
+
+        $perPage = 10;
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $total = $query->count();
+
+        $lastPage = max(1, (int) ceil($total / $perPage));
+
+        $students = $query
+            ->latest()
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
         ]);
     }
 

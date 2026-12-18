@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,22 +8,21 @@
 
     <title>{{ $title ?? 'Task Manager' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <!--    <link rel="stylesheet" href="{{ asset('css/app.css') }}">-->
 </head>
 
-<body>
+<body class="bg-gray-100 text-gray-800">
 
-    <div>
+    <div class="min-h-screen md:flex">
 
         <x-navigation />
 
-        <div>
+        <div class="flex-1 min-w-0">
 
-            <header>
+            <header class="bg-white border-b border-gray-200 px-6 py-4 text-xl font-semibold">
                 Task Management System
             </header>
 
-            <main>
+            <main class="p-4 md:p-6">
 
                 {{ $slot }}
 
@@ -30,6 +30,7 @@
 
         </div>
     </div>
+
     @stack("scripts")
 </body>
 

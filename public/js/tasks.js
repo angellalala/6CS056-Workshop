@@ -99,11 +99,11 @@ async function searchTasks() {
     }
 }
 
+
 function renderTaskCards(tasks) {
     const grid = document.getElementById("tasks-grid");
     grid.innerHTML = "";
 
-    // Empty state
     if (tasks.length === 0) {
         grid.innerHTML = `
             <div class="col-span-full rounded-lg border border-gray-200 bg-white p-8 text-center">
@@ -120,7 +120,9 @@ function renderTaskCards(tasks) {
 
     tasks.forEach((task) => {
         const statusLabel = formatStatus(task.status);
-        const dueDate = task.due_date ? formatDate(task.due_date) : "Not set";
+        const dueDate = task.due_date
+            ? formatDate(task.due_date)
+            : "Not set";
 
         const statusClasses = {
             pending: "bg-yellow-100 text-yellow-800",
@@ -128,57 +130,56 @@ function renderTaskCards(tasks) {
             completed: "bg-green-100 text-green-800",
         };
 
-        const card = document.createElement("div");
+        const card = document.createElement("article");
 
         card.className =
-            "task-card flex h-full flex-col rounded-lg border border-gray-200 bg-white p-5 shadow-sm";
+            "task-card bg-white border border-gray-200 rounded-lg shadow-sm p-5 flex flex-col gap-4";
 
         card.innerHTML = `
-            <div class="mb-3">
-                <h3 class="text-lg font-semibold text-gray-900">
-                    ${escapeHtml(task.title)}
-                </h3>
-            </div>
+            <h3 class="text-lg font-semibold text-gray-900">
+                ${escapeHtml(task.title)}
+            </h3>
 
-            <p class="mb-4 flex-1 text-sm text-gray-600">
-                ${escapeHtml(task.description)}
+            <p class="text-sm text-gray-600 line-clamp-3">
+                ${escapeHtml(task.description ?? "No description provided.")}
             </p>
 
-            <div class="mb-4 flex items-center justify-between">
-                <span class="rounded-full px-3 py-1 text-xs font-medium ${
-                    statusClasses[task.status] ?? "bg-gray-100 text-gray-800"
-                }">
+            <div>
+                <span class="inline-flex px-3 py-1 rounded-full text-xs font-medium ${statusClasses[task.status] ?? "bg-gray-100 text-gray-800"}">
                     ${escapeHtml(statusLabel)}
-                </span>
-
-                <span class="text-sm text-gray-500">
-                    ${escapeHtml(dueDate)}
                 </span>
             </div>
 
-            <div class="flex flex-wrap gap-2 border-t border-gray-100 pt-4">
+            <div class="text-sm text-gray-500">
+                Due Date: ${escapeHtml(dueDate)}
+            </div>
+
+            <div class="flex flex-wrap gap-4 border-t border-gray-200 pt-4 mt-auto">
+
                 <a href="/tasks/${encodeURIComponent(task.id)}"
-                    class="rounded bg-gray-100 px-3 py-2 text-sm hover:bg-gray-200">
+                   class="text-sm font-medium text-blue-600 hover:underline">
                     View
                 </a>
 
                 <a href="/tasks/${encodeURIComponent(task.id)}/edit"
-                    class="rounded bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700">
+                   class="text-sm font-medium text-gray-700 hover:underline">
                     Edit
                 </a>
 
                 <button type="button"
-                    class="rounded bg-red-600 px-3 py-2 text-sm text-white hover:bg-red-700"
-                    data-id="${escapeHtml(task.id)}"
-                    onclick="openDeleteConfirmation(this)">
+                        data-id="${encodeURIComponent(task.id)}"
+                        onclick="openDeleteConfirmation(this)"
+                        class="text-sm font-medium text-red-600 hover:underline">
                     Delete
                 </button>
+
             </div>
         `;
 
         grid.appendChild(card);
     });
 }
+
 
 // "in_progress" -> "In progress" (matches ucfirst(str_replace('_', ' ', ...)))
 function formatStatus(status) {

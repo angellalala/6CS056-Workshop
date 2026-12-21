@@ -1,3 +1,5 @@
+const appUrl = document.querySelector('meta[name="app-url"]').content.replace(/\/$/, "");
+
 const modal = document.getElementById("course-modal");
 
 const modalTitle = modal.querySelector(".modal-header h2");
@@ -12,7 +14,7 @@ async function openDeleteModal(button) {
     modal.classList.add("open");
 
     try {
-        const response = await fetch(`/courses/${id}/delete`);
+        const response = await fetch(`${appUrl}/courses/${id}/delete`);
 
         if (!response.ok) {
             throw new Error("Could not load content");
@@ -47,7 +49,7 @@ async function confirmDelete(button) {
     button.textContent = "Deleting...";
 
     try {
-        const response = await fetch(`/courses/${id}`, {
+        const response = await fetch(`${appUrl}/courses/${id}`, {
             method: "DELETE",
             headers: {
                 "X-CSRF-TOKEN": token,
@@ -104,7 +106,7 @@ async function searchCourseRequest(page = 1) {
     });
 
     try {
-        const response = await fetch(`/courses/search?${params}`, {
+        const response = await fetch(`${appUrl}/courses/search?${params}`, {
             headers: {
                 "Accept": "application/json",
                 "X-Requested-With": "XMLHttpRequest"
@@ -160,9 +162,9 @@ function renderTable(courses) {
             <td>${escapeHtml(course.code)}</td>
             <td>${escapeHtml(course.description)}</td>
             <td>
-                <a class="btn-secondary" href="/courses/${course.id}">View</a>
+                <a class="btn-secondary" href="${appUrl}/courses/${course.id}">View</a>
 
-                <a class="btn-secondary" href="/courses/${course.id}/edit">Edit</a>
+                <a class="btn-secondary" href="${appUrl}/courses/${course.id}/edit">Edit</a>
 
                 <button class="btn-danger" type="button"
                     data-id="${course.id}"

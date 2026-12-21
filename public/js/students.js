@@ -1,3 +1,5 @@
+const appUrl = document.querySelector('meta[name="app-url"]').content.replace(/\/$/, "");
+
 
 const searchInput = document.getElementById("student-search");
 const tableBody = document.getElementById("student-table-body");
@@ -28,7 +30,7 @@ async function loadStudents() {
 
     try {
 
-        const response = await fetch(`/students/data?${params}`, {
+        const response = await fetch(`${appUrl}/students/data?${params}`, {
             headers: {
                 "Accept": "application/json",
                 "X-Requested-With": "XMLHttpRequest"
@@ -89,11 +91,11 @@ function renderStudents(students) {
             <td>${escapeHtml(student.phone)}</td>
 
             <td>
-                <a class="btn-secondary" href="/students/${student.id}">View</a>
+                <a class="btn-secondary" href="${appUrl}/students/${student.id}">View</a>
 
-                <a class="btn-secondary" href="/students/${student.id}/edit">Edit</a>
+                <a class="btn-secondary" href="${appUrl}/students/${student.id}/edit">Edit</a>
 
-                <form action="/students/${student.id}"
+                <form action="${appUrl}/students/${student.id}"
                       method="POST"
                       style="display:inline">
 

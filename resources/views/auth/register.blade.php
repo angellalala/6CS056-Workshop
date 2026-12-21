@@ -5,54 +5,51 @@
 
 @section('content')
 
-<h1>Create an account</h1>
+<div class="w-full max-w-md mx-auto bg-white rounded-xl border border-gray-200 shadow-sm p-6 sm:p-8">
 
-<form action="{{ route('register') }}" method="POST">
-    @csrf
+    <h1 class="text-2xl font-bold mb-2">Create an account</h1>
 
-    <div>
-        <label>Name</label>
-        <input type="text" name="name" value="{{ old('name') }}" required>
+    <p class="text-sm text-gray-500 mb-6">
+        Register for the Training Institute Management System.
+    </p>
 
-        @error('name')
-            <p style="color: red">{{ $message }}</p>
-        @enderror
-    </div>
+    <form action="{{ route('register') }}" method="POST" class="space-y-5">
+        @csrf
 
-    <br>
+        <x-form-input name="name"
+                      label="Name"
+                      required />
 
-    <div>
-        <label>Email</label>
-        <input type="email" name="email" value="{{ old('email') }}" required>
+        <x-form-input name="email"
+                      label="Email"
+                      type="email"
+                      required />
 
-        @error('email')
-            <p style="color: red">{{ $message }}</p>
-        @enderror
-    </div>
+        <x-form-input name="password"
+                      label="Password"
+                      type="password"
+                      required />
 
-    <br>
+        <x-form-input name="password_confirmation"
+                      label="Confirm Password"
+                      type="password"
+                      required />
 
-    <div>
-        <label>Password</label>
-        <input type="password" name="password" required>
+        <button type="submit" class="btn-primary w-full">
+            Register
+        </button>
 
-        @error('password')
-            <p style="color: red">{{ $message }}</p>
-        @enderror
-    </div>
+        <p class="text-center text-sm text-gray-600">
+            Already have an account?
 
-    <br>
+            <a href="{{ route('login') }}"
+               class="font-medium text-blue-600 hover:underline">
+                Log in
+            </a>
+        </p>
 
-    <div>
-        <label>Confirm Password</label>
-        <input type="password" name="password_confirmation" required>
-    </div>
+    </form>
 
-    <br>
-
-    <button type="submit">Register</button>
-
-    <a href="{{ route('login') }}">I already have an account</a>
-</form>
+</div>
 
 @endsection

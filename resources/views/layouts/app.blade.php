@@ -1,6 +1,6 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<link rel="stylesheet" href="{{ asset('css/modal.css') }}">
 
 <head>
     <meta charset="UTF-8">
@@ -9,29 +9,27 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Training Institute')</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <link rel="stylesheet" href="{{ asset('css/modal.css') }}">
 </head>
 
-<body>
+<body class="min-h-screen flex flex-col bg-gray-100 text-gray-900">
 
     <x-navbar />
 
-    <hr>
-
-    <main>
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
         @if (session('success'))
-            <p>{{ session('success') }}</p>
+            <x-alert :message="session('success')" />
         @endif
 
         @yield('content')
 
     </main>
 
-    <hr>
-
-    <footer>
-        <p>Training Institute Management System</p>
-    </footer>
+    <x-footer />
 
     @stack('scripts')
 

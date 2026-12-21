@@ -5,79 +5,109 @@
 
 @section('content')
 
-<h1>Courses</h1>
+<div class="space-y-6">
 
-<a href="{{ route('courses.create') }}">Add Course</a>
+    <div class="flex flex-col sm:flex-row sm:items-center
+                sm:justify-between gap-4">
 
-<br><br>
+        <div>
+            <h1 class="text-2xl font-bold">Courses</h1>
+            <p class="mt-1 text-sm text-gray-500">
+                View and manage training institute courses.
+            </p>
+        </div>
 
-<x-searchbar id="search" placeholder="Search courses..." />
+        <a class="btn-primary" href="{{ route('courses.create') }}">
+            Add Course
+        </a>
 
-<table border="1" cellpadding="10">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Title</th>
-            <th>Code</th>
-            <th>Description</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+    </div>
 
-    <tbody>
-        @forelse ($courses as $course)
-            <tr>
-                <td>{{ $course->id }}</td>
-                <td>{{ $course->title }}</td>
-                <td>{{ $course->code }}</td>
-                <td>{{ $course->description }}</td>
-                <td>
-                    <a href="{{ route('courses.show', $course) }}">
-                        View
-                    </a>
+    <x-searchbar id="search" placeholder="Search courses..." />
 
-                    <a href="{{ route('courses.edit', $course) }}">
-                        Edit
-                    </a>
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm">
 
-                    <button type="button"
-                            data-id="{{ $course->id }}"
-                            onclick="openDeleteModal(this)">
-                        Delete
-                    </button>
-                </td>
-            </tr>
-        @empty
-            <tr>
-                <td colspan="5">No courses found.</td>
-            </tr>
-        @endforelse
-    </tbody>
-</table>
+        <div class="overflow-x-auto rounded-t-xl">
 
-<br>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Code</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-<div id="pagination">
-    @if ($courses->onFirstPage())
-        <button disabled>Previous</button>
-    @else
-        <button onclick="searchCourseRequest({{ $courses->currentPage() - 1 }})">
-            Previous
-        </button>
-    @endif
+                <tbody>
+                    @forelse ($courses as $course)
+                        <tr>
+                            <td>{{ $course->id }}</td>
+                            <td>{{ $course->title }}</td>
+                            <td>{{ $course->code }}</td>
+                            <td>{{ $course->description }}</td>
 
-    <span>
-        Page {{ $courses->currentPage() }}
-        of {{ $courses->lastPage() }}
-    </span>
+                            <td>
+                                <a class="btn-secondary"
+                                   href="{{ route('courses.show', $course) }}">
+                                    View
+                                </a>
 
-    @if ($courses->hasMorePages())
-        <button onclick="searchCourseRequest({{ $courses->currentPage() + 1 }})">
-            Next
-        </button>
-    @else
-        <button disabled>Next</button>
-    @endif
+                                <a class="btn-secondary"
+                                   href="{{ route('courses.edit', $course) }}">
+                                    Edit
+                                </a>
+
+                                <button class="btn-danger"
+                                        type="button"
+                                        data-id="{{ $course->id }}"
+                                        onclick="openDeleteModal(this)">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5">No courses found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+
+        </div>
+
+        <div id="pagination"
+             class="flex flex-wrap items-center justify-center
+                    gap-3 border-t border-gray-200 p-4 text-sm">
+
+            @if ($courses->onFirstPage())
+                <button class="btn-secondary" disabled>Previous</button>
+            @else
+                <button class="btn-secondary"
+                        onclick="searchCourseRequest({{ $courses->currentPage() - 1 }})">
+                    Previous
+                </button>
+            @endif
+
+            <span>
+                Page {{ $courses->currentPage() }}
+                of {{ $courses->lastPage() }}
+            </span>
+
+            @if ($courses->hasMorePages())
+                <button class="btn-secondary"
+                        onclick="searchCourseRequest({{ $courses->currentPage() + 1 }})">
+                    Next
+                </button>
+            @else
+                <button class="btn-secondary" disabled>Next</button>
+            @endif
+
+        </div>
+
+    </div>
+
 </div>
 
 <x-modal id="course-modal" />

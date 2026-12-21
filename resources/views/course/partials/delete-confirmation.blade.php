@@ -12,15 +12,15 @@
 
     <p>This action cannot be undone.</p>
 
-    <div class="actions">
-        <button id="delete-button"
+    <div class="flex flex-wrap gap-3 mt-4">
+        <button id="delete-button" class="btn-danger"
                 data-id="{{ $course->id }}"
                 type="button"
                 onclick="confirmDelete(this)">
             Yes, Delete
         </button>
 
-        <button type="button" data-modal-close>
+        <button type="button" class="btn-secondary" data-modal-close>
             Cancel
         </button>
     </div>

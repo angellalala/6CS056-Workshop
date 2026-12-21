@@ -89,9 +89,9 @@ function renderStudents(students) {
             <td>${escapeHtml(student.phone)}</td>
 
             <td>
-                <a href="/students/${student.id}">View</a>
+                <a class="btn-secondary" href="/students/${student.id}">View</a>
 
-                <a href="/students/${student.id}/edit">Edit</a>
+                <a class="btn-secondary" href="/students/${student.id}/edit">Edit</a>
 
                 <form action="/students/${student.id}"
                       method="POST"
@@ -105,7 +105,7 @@ function renderStudents(students) {
                            name="_method"
                            value="DELETE">
 
-                    <button type="submit">Delete</button>
+                    <button class="btn-danger" type="submit">Delete</button>
                 </form>
             </td>
         `;

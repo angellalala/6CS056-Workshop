@@ -1,39 +1,75 @@
+
 @extends('layouts.app')
 
 @section('title', 'Student Details')
 
 @section('content')
 
-    <h1>Student Details</h1>
+<div class="max-w-3xl mx-auto">
 
-    <p><strong>ID:</strong> {{ $student->id }}</p>
+    <h1 class="text-2xl font-bold mb-6">Student Details</h1>
 
-    <p><strong>Name:</strong> {{ $student->name }}</p>
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5 sm:p-8">
 
-    <p><strong>Email:</strong> {{ $student->email }}</p>
+        <dl class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-    <p><strong>Phone:</strong> {{ $student->phone }}</p>
+            <div>
+                <dt class="text-sm text-gray-500">Student ID</dt>
+                <dd class="mt-1 font-medium">{{ $student->id }}</dd>
+            </div>
 
-    <p><strong>Address:</strong> {{ $student->address ?? 'Not available' }}</p>
+            <div>
+                <dt class="text-sm text-gray-500">Name</dt>
+                <dd class="mt-1 font-medium">{{ $student->name }}</dd>
+            </div>
 
-    <p>
-        <strong>Date of Birth:</strong>
-        {{ $student->date_of_birth?->format('d M Y') ?? 'Not available' }}
-    </p>
+            <div>
+                <dt class="text-sm text-gray-500">Email</dt>
+                <dd class="mt-1 font-medium break-words">{{ $student->email }}</dd>
+            </div>
 
-    <p>
-        <strong>Age:</strong>
-        {{ $student->age ?? 'Not available' }}
-    </p>
+            <div>
+                <dt class="text-sm text-gray-500">Phone</dt>
+                <dd class="mt-1 font-medium">{{ $student->phone }}</dd>
+            </div>
 
-    <a href="{{ route('students.edit', $student) }}">
-        Edit Student
-    </a>
+            <div>
+                <dt class="text-sm text-gray-500">Date of Birth</dt>
+                <dd class="mt-1 font-medium">
+                    {{ $student->date_of_birth?->format('d M Y') ?? 'Not available' }}
+                </dd>
+            </div>
 
-    <br><br>
+            <div>
+                <dt class="text-sm text-gray-500">Age</dt>
+                <dd class="mt-1 font-medium">
+                    {{ $student->age ?? 'Not available' }}
+                </dd>
+            </div>
 
-    <a href="{{ route('students.index') }}">
-        Back to Students
-    </a>
+            <div class="md:col-span-2">
+                <dt class="text-sm text-gray-500">Address</dt>
+                <dd class="mt-1 break-words">
+                    {{ $student->address ?? 'Not available' }}
+                </dd>
+            </div>
+
+        </dl>
+
+        <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-6 border-t border-gray-200">
+
+            <a href="{{ route('students.edit', $student) }}" class="btn-primary">
+                Edit Student
+            </a>
+
+            <a href="{{ route('students.index') }}" class="btn-secondary">
+                Back to Students
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
 
 @endsection

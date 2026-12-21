@@ -160,11 +160,11 @@ function renderTable(courses) {
             <td>${escapeHtml(course.code)}</td>
             <td>${escapeHtml(course.description)}</td>
             <td>
-                <a href="/courses/${course.id}">View</a>
+                <a class="btn-secondary" href="/courses/${course.id}">View</a>
 
-                <a href="/courses/${course.id}/edit">Edit</a>
+                <a class="btn-secondary" href="/courses/${course.id}/edit">Edit</a>
 
-                <button type="button"
+                <button class="btn-danger" type="button"
                     data-id="${course.id}"
                     onclick="openDeleteModal(this)">
                     Delete
@@ -186,7 +186,7 @@ function renderPagination(result) {
     const pagination = document.getElementById("pagination");
 
     pagination.innerHTML = `
-        <button
+        <button class="btn-secondary"
             onclick="searchCourseRequest(${result.current_page - 1})"
             ${result.current_page <= 1 ? "disabled" : ""}>
             Previous
@@ -196,7 +196,7 @@ function renderPagination(result) {
             Page ${result.current_page} of ${result.last_page}
         </span>
 
-        <button
+        <button class="btn-secondary"
             onclick="searchCourseRequest(${result.current_page + 1})"
             ${result.current_page >= result.last_page ? "disabled" : ""}>
             Next

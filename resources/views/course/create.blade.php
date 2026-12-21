@@ -1,50 +1,34 @@
+
 @extends('layouts.app')
 
 @section('title', 'Create Course')
 
 @section('content')
 
-<h1>Create Course</h1>
+<div class="max-w-2xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm p-5 sm:p-8">
 
-<form action="{{ route('courses.store') }}" method="POST">
-    @csrf
+    <h1 class="text-2xl font-bold mb-6">Create Course</h1>
 
-    <div>
-        <label>Title</label>
-        <input type="text" name="title" value="{{ old('title') }}">
+    <form action="{{ route('courses.store') }}" method="POST" class="space-y-5">
+        @csrf
 
-        @error('title')
-            <p style="color: red;">{{ $message }}</p>
-        @enderror
-    </div>
+        <x-form-input name="title" label="Title" />
 
-    <br>
+        <x-form-input name="code" label="Code" />
 
-    <div>
-        <label>Code</label>
-        <input type="text" name="code" value="{{ old('code') }}">
+        <x-form-textarea name="description" label="Description" />
 
-        @error('code')
-            <p style="color: red;">{{ $message }}</p>
-        @enderror
-    </div>
+        <div class="flex flex-col sm:flex-row gap-3 pt-4">
+            <button type="submit" class="btn-primary">
+                Create Course
+            </button>
 
-    <br>
+            <a href="{{ route('courses.index') }}" class="btn-secondary">
+                Cancel
+            </a>
+        </div>
 
-    <div>
-        <label>Description</label>
-        <textarea name="description">{{ old('description') }}</textarea>
-
-        @error('description')
-            <p style="color: red;">{{ $message }}</p>
-        @enderror
-    </div>
-
-    <br>
-
-    <button type="submit">Create Course</button>
-
-    <a href="{{ route('courses.index') }}">Cancel</a>
-</form>
+    </form>
+</div>
 
 @endsection

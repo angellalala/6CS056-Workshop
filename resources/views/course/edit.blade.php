@@ -1,53 +1,38 @@
+
 @extends('layouts.app')
 
 @section('title', 'Edit Course')
 
 @section('content')
 
-<h1>Edit Course</h1>
+<div class="max-w-2xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm p-5 sm:p-8">
 
-<form action="{{ route('courses.update', $course) }}" method="POST">
-    @csrf
-    @method('PUT')
+    <h1 class="text-2xl font-bold mb-6">Edit Course</h1>
 
-    <div>
-        <label>Title</label>
-        <input type="text" name="title"
-               value="{{ old('title', $course->title) }}">
+    <form action="{{ route('courses.update', $course) }}" method="POST" class="space-y-5">
+        @csrf
+        @method('PUT')
 
-        @error('title')
-            <p style="color: red;">{{ $message }}</p>
-        @enderror
-    </div>
+        <x-form-input name="title" label="Title"
+                      :value="$course->title" />
 
-    <br>
+        <x-form-input name="code" label="Code"
+                      :value="$course->code" />
 
-    <div>
-        <label>Code</label>
-        <input type="text" name="code"
-               value="{{ old('code', $course->code) }}">
+        <x-form-textarea name="description" label="Description"
+                         :value="$course->description" />
 
-        @error('code')
-            <p style="color: red;">{{ $message }}</p>
-        @enderror
-    </div>
+        <div class="flex flex-col sm:flex-row gap-3 pt-4">
+            <button type="submit" class="btn-primary">
+                Update Course
+            </button>
 
-    <br>
+            <a href="{{ route('courses.index') }}" class="btn-secondary">
+                Cancel
+            </a>
+        </div>
 
-    <div>
-        <label>Description</label>
-        <textarea name="description">{{ old('description', $course->description) }}</textarea>
-
-        @error('description')
-            <p style="color: red;">{{ $message }}</p>
-        @enderror
-    </div>
-
-    <br>
-
-    <button type="submit">Update Course</button>
-
-    <a href="{{ route('courses.index') }}">Cancel</a>
-</form>
+    </form>
+</div>
 
 @endsection

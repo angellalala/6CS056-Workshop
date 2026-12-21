@@ -7,3 +7,72 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center
+               rounded-md bg-blue-600 px-4 py-2
+               text-sm font-medium text-white
+               hover:bg-blue-700 cursor-pointer
+               transition-colors;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center
+               rounded-md border border-gray-300
+               bg-white px-4 py-2 text-sm font-medium
+               text-gray-700 hover:bg-gray-100
+               cursor-pointer transition-colors;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center
+               rounded-md bg-red-600 px-4 py-2
+               text-sm font-medium text-white
+               hover:bg-red-700 cursor-pointer
+               transition-colors;
+    }
+
+    .btn-primary:disabled,
+    .btn-secondary:disabled,
+    .btn-danger:disabled {
+        @apply opacity-50 cursor-not-allowed;
+    }
+}
+
+
+@layer components {
+    .data-table {
+        @apply w-full min-w-[700px] text-left text-sm;
+    }
+
+    .data-table thead {
+        @apply bg-gray-50 text-gray-600;
+    }
+
+    .data-table th {
+        @apply px-5 py-4 font-semibold whitespace-nowrap;
+    }
+
+    .data-table td {
+        @apply px-5 py-4 align-middle;
+    }
+
+    .data-table tbody tr {
+        @apply border-t border-gray-200 hover:bg-gray-50;
+    }
+
+    .data-table td:last-child {
+        @apply whitespace-nowrap;
+    }
+
+    .data-table td[colspan] {
+        @apply py-10 text-center text-gray-500;
+    }
+
+    .data-table .btn-secondary,
+    .data-table .btn-danger {
+        @apply px-3 py-1.5;
+    }
+}

@@ -5,45 +5,50 @@
 
 @section('content')
 
-<h1>Log in</h1>
+<div class="w-full max-w-md mx-auto bg-white rounded-xl border border-gray-200 shadow-sm p-6 sm:p-8">
 
-<form action="{{ route('login') }}" method="POST">
-    @csrf
+    <h1 class="text-2xl font-bold mb-2">Log in</h1>
 
-    <div>
-        <label>Email</label>
-        <input type="email" name="email" value="{{ old('email') }}" required>
+    <p class="text-sm text-gray-500 mb-6">
+        Sign in to your Training Institute account.
+    </p>
 
-        @error('email')
-            <p style="color: red">{{ $message }}</p>
-        @enderror
-    </div>
+    <form action="{{ route('login') }}" method="POST" class="space-y-5">
+        @csrf
 
-    <br>
+        <x-form-input name="email"
+                      label="Email"
+                      type="email"
+                      required />
 
-    <div>
-        <label>Password</label>
-        <input type="password" name="password" required>
+        <x-form-input name="password"
+                      label="Password"
+                      type="password"
+                      required />
 
-        @error('password')
-            <p style="color: red">{{ $message }}</p>
-        @enderror
-    </div>
-
-    <br>
-
-    <div>
-        <label>
-            <input type="checkbox" name="remember" value="1">
+        <label class="flex items-center gap-2 text-sm text-gray-700">
+            <input type="checkbox"
+                   name="remember"
+                   value="1"
+                   class="size-4 accent-blue-600">
             Remember me
         </label>
-    </div>
 
-    <br>
+        <button type="submit" class="btn-primary w-full">
+            Log in
+        </button>
 
-    <button type="submit">Log in</button>
+        <p class="text-center text-sm text-gray-600">
+            Don't have an account?
 
-    <a href="{{ route('register') }}">Create an account</a>
-</form>
+            <a href="{{ route('register') }}"
+               class="font-medium text-blue-600 hover:underline">
+                Create an account
+            </a>
+        </p>
+
+    </form>
+
+</div>
 
 @endsection
